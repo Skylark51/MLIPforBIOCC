@@ -1,0 +1,681 @@
+{
+  "schema": "mlip-biocc.evidence.v1",
+  "collectedOn": "2026-12-02",
+  "sources": {
+    "Carbamate-BDE-ml-report.json": {
+      "path": "/home/skylark/YoungCC/build/Carbamate-BDE-ml-report.json",
+      "sha256": "5f60d79896b196b694a2f262385966b04904aaafeee9b67b8d03331b156e22f3",
+      "kind": "saved_report",
+      "verification": "보고서 추출; 원본 출력 전체 재검증 전"
+    },
+    "Carbamate-BDE-active-learning-report.json": {
+      "path": "/home/skylark/YoungCC/build/Carbamate-BDE-active-learning-report.json",
+      "sha256": "5ee84e5fb8da3dd98dbb747089be653a7796ff1c876ae9aa0782082b7090f7a1",
+      "kind": "saved_report",
+      "verification": "보고서 추출; 원본 출력 전체 재검증 전"
+    },
+    "Carbamate-BDE-refinement-report.json": {
+      "path": "/home/skylark/YoungCC/build/Carbamate-BDE-refinement-report.json",
+      "sha256": "b4b24de071f3e2fa34857039b1cec4656b869387158f47963f7f9274052e2721",
+      "kind": "saved_report",
+      "verification": "보고서 추출; 원본 출력 전체 재검증 전"
+    },
+    "Mn-carbamate-ml-status.json": {
+      "path": "/home/skylark/YoungCC/build/Mn-carbamate-ml-status.json",
+      "sha256": "8cced4590f350481c26968fad9acadcd38756f746b93bfb4e34344dc77e6f0cf",
+      "kind": "saved_report",
+      "verification": "보고서 추출; 원본 출력 전체 재검증 전"
+    },
+    "Co-Me3-TPADP-ml-status.json": {
+      "path": "/home/skylark/YoungCC/build/Co-Me3-TPADP-ml-status.json",
+      "sha256": "bcb87b2fc01671bfd7d0e048031e04c995398ea1648f3847b399b23a51a684c1",
+      "kind": "saved_report",
+      "verification": "보고서 추출; 원본 출력 전체 재검증 전"
+    },
+    "Carbamate-BDE-curvature-optimization-report.json": {
+      "path": "/home/skylark/YoungCC/build/Carbamate-BDE-curvature-optimization-report.json",
+      "sha256": "cfe82d7d060f2ed5e1c4209d45a6abc5bba734d4cab53d265f7ce748c53909c3",
+      "kind": "saved_report",
+      "verification": "보고서 추출; 원본 출력 전체 재검증 전"
+    },
+    "Carbamate-BDE-scf-gaussian-report.json": {
+      "path": "/home/skylark/YoungCC/build/Carbamate-BDE-scf-gaussian-report.json",
+      "sha256": "2a53e93c7641c91f3a84eebd0cae8b3024aca483b01ac7a644d85371f956857e",
+      "kind": "saved_report",
+      "verification": "보고서 추출; 원본 출력 전체 재검증 전"
+    },
+    "opt-corpus/completion.json": {
+      "path": "YoungCC/.worktrees/ml-active-learning/build/opt-corpus/completion.json",
+      "sha256": "98246281a5f985eb5a1e47b52b09de2c91c4c9fce3a23c7f46bbf0e88a1c11f7",
+      "kind": "saved_report",
+      "verification": "독립 reader 추출 일치; 독립 예측 검증 없음"
+    }
+  },
+  "extractedValues": [
+    {
+      "id": "observation-1",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "baseline_validation.energy_mae_eV_per_atom",
+      "value": 0.006052214045444556
+    },
+    {
+      "id": "observation-2",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "baseline_validation.force_rmse_eV_per_angstrom",
+      "value": 0.29321138360456733
+    },
+    {
+      "id": "observation-3",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "validation.energy_mae_eV_per_atom",
+      "value": 0.004153471965511011
+    },
+    {
+      "id": "observation-4",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "validation.force_rmse_eV_per_angstrom",
+      "value": 0.23315055377764254
+    },
+    {
+      "id": "observation-5",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "baseline_test.energy_mae_eV_per_atom",
+      "value": 0.004393172735867076
+    },
+    {
+      "id": "observation-6",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "baseline_test.force_rmse_eV_per_angstrom",
+      "value": 0.2451361911329231
+    },
+    {
+      "id": "observation-7",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "baseline_test_bde.mae_kcal_mol",
+      "value": 2.2492731238548487
+    },
+    {
+      "id": "observation-8",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "test.energy_mae_eV_per_atom",
+      "value": 0.004474126251595626
+    },
+    {
+      "id": "observation-9",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "test.force_rmse_eV_per_angstrom",
+      "value": 0.17532661884203082
+    },
+    {
+      "id": "observation-10",
+      "source": "Carbamate-BDE-ml-report.json",
+      "field": "test_bde.mae_kcal_mol",
+      "value": 3.1745265940328053
+    },
+    {
+      "id": "observation-11",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "baseline.energy_mae_eV_per_atom",
+      "value": 0.008781964485723392
+    },
+    {
+      "id": "observation-12",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "baseline.force_rmse_eV_per_angstrom",
+      "value": 0.20966532359499743
+    },
+    {
+      "id": "observation-13",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "baseline_bde.mae_kcal_mol",
+      "value": 1.6558568248178638
+    },
+    {
+      "id": "observation-14",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "baseline_bde.max_error_kcal_mol",
+      "value": 4.052779656401555
+    },
+    {
+      "id": "observation-15",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "chosen_validation.energy_mae_eV_per_atom",
+      "value": 0.0012975397186437477
+    },
+    {
+      "id": "observation-16",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "chosen_validation.force_rmse_eV_per_angstrom",
+      "value": 0.17499996756932126
+    },
+    {
+      "id": "observation-17",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "chosen_bde.mae_kcal_mol",
+      "value": 0.18357857599295357
+    },
+    {
+      "id": "observation-18",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "chosen_bde.max_error_kcal_mol",
+      "value": 0.3769447627040279
+    },
+    {
+      "id": "observation-19",
+      "source": "Carbamate-BDE-active-learning-report.json",
+      "field": "test_bde.mae_kcal_mol",
+      "value": 1.5960174883738745
+    },
+    {
+      "id": "observation-20",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "baseline.energy_mae_eV_per_atom",
+      "value": 0.002221102880896475
+    },
+    {
+      "id": "observation-21",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "baseline.force_rmse_eV_per_angstrom",
+      "value": 0.15084681110993106
+    },
+    {
+      "id": "observation-22",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "baseline_bde.mae_kcal_mol",
+      "value": 0.920382234162485
+    },
+    {
+      "id": "observation-23",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "baseline_bde.max_error_kcal_mol",
+      "value": 2.137848196330424
+    },
+    {
+      "id": "observation-24",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "chosen_validation.energy_mae_eV_per_atom",
+      "value": 0.0008948959413683347
+    },
+    {
+      "id": "observation-25",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "chosen_validation.force_rmse_eV_per_angstrom",
+      "value": 0.11772672667823267
+    },
+    {
+      "id": "observation-26",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "chosen_bde.mae_kcal_mol",
+      "value": 0.4530110495923072
+    },
+    {
+      "id": "observation-27",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "chosen_bde.max_error_kcal_mol",
+      "value": 0.9367844605329196
+    },
+    {
+      "id": "observation-28",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "test.energy_mae_eV_per_atom",
+      "value": 0.0011267584857190963
+    },
+    {
+      "id": "observation-29",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "test.force_rmse_eV_per_angstrom",
+      "value": 0.12490868997168697
+    },
+    {
+      "id": "observation-30",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "test_bde.mae_kcal_mol",
+      "value": 0.7469053124977165
+    },
+    {
+      "id": "observation-31",
+      "source": "Carbamate-BDE-refinement-report.json",
+      "field": "test_bde.max_error_kcal_mol",
+      "value": 1.1757284835623096
+    },
+    {
+      "id": "observation-32",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.1.adjustment_baseline.energy_mae_eV_per_atom",
+      "value": 0.009672467925028305
+    },
+    {
+      "id": "observation-33",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.1.adjustment_baseline.force_rmse_eV_per_angstrom",
+      "value": 0.08719011085300891
+    },
+    {
+      "id": "observation-34",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.1.adjustment_baseline.relative_energy_mae_kcal_mol",
+      "value": 12.449152476486082
+    },
+    {
+      "id": "observation-35",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.1.validation.energy_mae_eV_per_atom",
+      "value": 0.005134696259618578
+    },
+    {
+      "id": "observation-36",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.1.validation.force_rmse_eV_per_angstrom",
+      "value": 0.0729247934355417
+    },
+    {
+      "id": "observation-37",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.1.validation.relative_energy_mae_kcal_mol",
+      "value": 7.172177401946873
+    },
+    {
+      "id": "observation-38",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.2.adjustment_baseline.energy_mae_eV_per_atom",
+      "value": 0.009127559680541174
+    },
+    {
+      "id": "observation-39",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.2.adjustment_baseline.force_rmse_eV_per_angstrom",
+      "value": 0.08545461506261727
+    },
+    {
+      "id": "observation-40",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.2.adjustment_baseline.relative_energy_mae_kcal_mol",
+      "value": 12.355077220378067
+    },
+    {
+      "id": "observation-41",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.2.validation.energy_mae_eV_per_atom",
+      "value": 0.0052821713906068294
+    },
+    {
+      "id": "observation-42",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.2.validation.force_rmse_eV_per_angstrom",
+      "value": 0.07180722124513242
+    },
+    {
+      "id": "observation-43",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.2.validation.relative_energy_mae_kcal_mol",
+      "value": 6.814464848187883
+    },
+    {
+      "id": "observation-44",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.3.adjustment_baseline.energy_mae_eV_per_atom",
+      "value": 0.01182263581732326
+    },
+    {
+      "id": "observation-45",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.3.adjustment_baseline.force_rmse_eV_per_angstrom",
+      "value": 0.0822568355033372
+    },
+    {
+      "id": "observation-46",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.3.adjustment_baseline.relative_energy_mae_kcal_mol",
+      "value": 13.61641645987513
+    },
+    {
+      "id": "observation-47",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.3.validation.energy_mae_eV_per_atom",
+      "value": 0.004519112786786806
+    },
+    {
+      "id": "observation-48",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.3.validation.force_rmse_eV_per_angstrom",
+      "value": 0.07024634869781017
+    },
+    {
+      "id": "observation-49",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.3.validation.relative_energy_mae_kcal_mol",
+      "value": 6.645582964953058
+    },
+    {
+      "id": "observation-50",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.4.adjustment_baseline.energy_mae_eV_per_atom",
+      "value": 0.009041469665843122
+    },
+    {
+      "id": "observation-51",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.4.adjustment_baseline.force_rmse_eV_per_angstrom",
+      "value": 0.07307012455481574
+    },
+    {
+      "id": "observation-52",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.4.adjustment_baseline.relative_energy_mae_kcal_mol",
+      "value": 12.846261513056668
+    },
+    {
+      "id": "observation-53",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.4.validation.energy_mae_eV_per_atom",
+      "value": 0.003938916183571169
+    },
+    {
+      "id": "observation-54",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.4.validation.force_rmse_eV_per_angstrom",
+      "value": 0.06416257798632787
+    },
+    {
+      "id": "observation-55",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.4.validation.relative_energy_mae_kcal_mol",
+      "value": 6.121200547618368
+    },
+    {
+      "id": "observation-56",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.5.adjustment_baseline.energy_mae_eV_per_atom",
+      "value": 0.008486180178051896
+    },
+    {
+      "id": "observation-57",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.5.adjustment_baseline.force_rmse_eV_per_angstrom",
+      "value": 0.07049700362370596
+    },
+    {
+      "id": "observation-58",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.5.adjustment_baseline.relative_energy_mae_kcal_mol",
+      "value": 11.255821686143138
+    },
+    {
+      "id": "observation-59",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.5.validation.energy_mae_eV_per_atom",
+      "value": 0.004646893875310927
+    },
+    {
+      "id": "observation-60",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.5.validation.force_rmse_eV_per_angstrom",
+      "value": 0.06689471442890456
+    },
+    {
+      "id": "observation-61",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.5.validation.relative_energy_mae_kcal_mol",
+      "value": 6.250127633208689
+    },
+    {
+      "id": "observation-62",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.6.adjustment_baseline.energy_mae_eV_per_atom",
+      "value": 0.009672566940652457
+    },
+    {
+      "id": "observation-63",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.6.adjustment_baseline.force_rmse_eV_per_angstrom",
+      "value": 0.07117891693348759
+    },
+    {
+      "id": "observation-64",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.6.adjustment_baseline.relative_energy_mae_kcal_mol",
+      "value": 12.790265109911402
+    },
+    {
+      "id": "observation-65",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.6.validation.energy_mae_eV_per_atom",
+      "value": 0.003796355532479289
+    },
+    {
+      "id": "observation-66",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.6.validation.force_rmse_eV_per_angstrom",
+      "value": 0.06600602962964988
+    },
+    {
+      "id": "observation-67",
+      "source": "Co-Me3-TPADP-ml-status.json",
+      "field": "workers.6.validation.relative_energy_mae_kcal_mol",
+      "value": 6.132553871963945
+    },
+    {
+      "id": "observation-68",
+      "source": "Mn-carbamate-ml-status.json",
+      "field": "validation.energy_mae_eV_per_atom",
+      "value": 0.0002676340465551862
+    },
+    {
+      "id": "observation-69",
+      "source": "Mn-carbamate-ml-status.json",
+      "field": "validation.force_rmse_eV_per_angstrom",
+      "value": 0.012543746000929766
+    },
+    {
+      "id": "observation-70",
+      "source": "Mn-carbamate-ml-status.json",
+      "field": "TS_proposals.candidates",
+      "value": 0
+    },
+    {
+      "id": "observation-71",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methyl-N-phenyl-carbamate.initial-default.pipeline_seconds",
+      "value": 111.68069204105996
+    },
+    {
+      "id": "observation-72",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methyl-N-phenyl-carbamate.initial-ml.pipeline_seconds",
+      "value": 81.79510527499951
+    },
+    {
+      "id": "observation-73",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methyl-N-phenyl-carbamate.initial-ml.time_reduction_percent",
+      "value": 26.759850982184872
+    },
+    {
+      "id": "observation-74",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methyl-N-phenyl-carbamate.final-ml.pipeline_seconds",
+      "value": 78.639309855178
+    },
+    {
+      "id": "observation-75",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methyl-N-phenyl-carbamate.final-ml.time_reduction_percent",
+      "value": 29.585581519976735
+    },
+    {
+      "id": "observation-76",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyl-N-phenyl-carbamate.initial-default.pipeline_seconds",
+      "value": 449.75269894092344
+    },
+    {
+      "id": "observation-77",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyl-N-phenyl-carbamate.initial-ml.pipeline_seconds",
+      "value": 482.01384860812686
+    },
+    {
+      "id": "observation-78",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyl-N-phenyl-carbamate.initial-ml.time_reduction_percent",
+      "value": -7.173086396851414
+    },
+    {
+      "id": "observation-79",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyl-N-phenyl-carbamate.final-ml.pipeline_seconds",
+      "value": 481.069685597904
+    },
+    {
+      "id": "observation-80",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyl-N-phenyl-carbamate.final-ml.time_reduction_percent",
+      "value": -6.963157026233691
+    },
+    {
+      "id": "observation-81",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methoxy-radical.initial-default.pipeline_seconds",
+      "value": 11.091276329942048
+    },
+    {
+      "id": "observation-82",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methoxy-radical.initial-ml.pipeline_seconds",
+      "value": 5.199872130993754
+    },
+    {
+      "id": "observation-83",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methoxy-radical.initial-ml.time_reduction_percent",
+      "value": 53.11745937700461
+    },
+    {
+      "id": "observation-84",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methoxy-radical.final-ml.pipeline_seconds",
+      "value": 5.159922630991787
+    },
+    {
+      "id": "observation-85",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Methoxy-radical.final-ml.time_reduction_percent",
+      "value": 53.4776478603996
+    },
+    {
+      "id": "observation-86",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyloxy-radical.initial-default.pipeline_seconds",
+      "value": 73.5496901650913
+    },
+    {
+      "id": "observation-87",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyloxy-radical.initial-ml.pipeline_seconds",
+      "value": 44.082106253132224
+    },
+    {
+      "id": "observation-88",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyloxy-radical.initial-ml.time_reduction_percent",
+      "value": 40.06486478164011
+    },
+    {
+      "id": "observation-89",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyloxy-radical.final-ml.pipeline_seconds",
+      "value": 44.1513648070395
+    },
+    {
+      "id": "observation-90",
+      "source": "Carbamate-BDE-curvature-optimization-report.json",
+      "field": "results.Benzyloxy-radical.final-ml.time_reduction_percent",
+      "value": 39.970699117921036
+    },
+    {
+      "id": "observation-91",
+      "source": "Carbamate-BDE-scf-gaussian-report.json",
+      "field": "timing_batch.cases.0.comparison.resident_reduction_percent",
+      "value": 4.013289311989132
+    },
+    {
+      "id": "observation-92",
+      "source": "Carbamate-BDE-scf-gaussian-report.json",
+      "field": "timing_batch.cases.0.comparison.cold_reduction_percent",
+      "value": 0.3455827109976384
+    },
+    {
+      "id": "observation-93",
+      "source": "Carbamate-BDE-scf-gaussian-report.json",
+      "field": "timing_batch.cases.1.comparison.resident_reduction_percent",
+      "value": 3.9904950798485883
+    },
+    {
+      "id": "observation-94",
+      "source": "Carbamate-BDE-scf-gaussian-report.json",
+      "field": "timing_batch.cases.1.comparison.cold_reduction_percent",
+      "value": 0.23709728292298227
+    },
+    {
+      "id": "observation-95",
+      "source": "Carbamate-BDE-scf-gaussian-report.json",
+      "field": "timing_batch.cases.2.comparison.resident_reduction_percent",
+      "value": 7.2570769902680965
+    },
+    {
+      "id": "observation-96",
+      "source": "Carbamate-BDE-scf-gaussian-report.json",
+      "field": "timing_batch.cases.2.comparison.cold_reduction_percent",
+      "value": 2.0619923676276852
+    },
+    {
+      "id": "observation-97",
+      "source": "Carbamate-BDE-scf-gaussian-report.json",
+      "field": "timing_batch.cases.3.comparison.resident_reduction_percent",
+      "value": 4.852404564252478
+    },
+    {
+      "id": "observation-98",
+      "source": "Carbamate-BDE-scf-gaussian-report.json",
+      "field": "timing_batch.cases.3.comparison.cold_reduction_percent",
+      "value": -0.5304406614416113
+    },
+    {
+      "id": "observation-99",
+      "source": "opt-corpus/completion.json",
+      "field": "energy_before",
+      "value": 0.02509027181350376
+    },
+    {
+      "id": "observation-100",
+      "source": "opt-corpus/completion.json",
+      "field": "energy_after",
+      "value": 0.01288082233061088
+    },
+    {
+      "id": "observation-101",
+      "source": "opt-corpus/completion.json",
+      "field": "force_before",
+      "value": 0.029721327362761493
+    },
+    {
+      "id": "observation-102",
+      "source": "opt-corpus/completion.json",
+      "field": "force_after",
+      "value": 0.017053309907654562
+    }
+  ],
+  "archive": {
+    "sha256": "98246281a5f985eb5a1e47b52b09de2c91c4c9fce3a23c7f46bbf0e88a1c11f7",
+    "source": "opt-corpus/completion.json",
+    "models": 75,
+    "committees": 25,
+    "matched_frames": 5882,
+    "independent_validation_available": false,
+    "energy_before": 0.02509027181350376,
+    "energy_after": 0.01288082233061088,
+    "force_before": 0.029721327362761493,
+    "force_after": 0.017053309907654562
+  },
+  "verification": "SHA256는 서버 원본 보고서 해시. 이 파일은 수치 발췌본이며 원본 보고서 전체가 아님. Gaussian 원본 출력 전체 재검증 전."
+}
