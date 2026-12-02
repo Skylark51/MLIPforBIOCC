@@ -49,6 +49,12 @@
       "sha256": "98246281a5f985eb5a1e47b52b09de2c91c4c9fce3a23c7f46bbf0e88a1c11f7",
       "kind": "saved_report",
       "verification": "독립 reader 추출 일치; 독립 예측 검증 없음"
+    },
+    "Mn-carbamate-dashboard.json": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-dashboard.json",
+      "sha256": "9051db588f9db2c033c7d514b262c449303e132fdc91a083e6258e77efae5578",
+      "kind": "workflow_snapshot",
+      "verification": "서버 상태와 저장 모델의 고정 8구조 평가 추출; 기존 119프레임은 archive 원본 해시 재대조"
     }
   },
   "extractedValues": [
@@ -663,6 +669,18 @@
       "source": "opt-corpus/completion.json",
       "field": "force_after",
       "value": 0.017053309907654562
+    },
+    {
+      "id": "observation-103",
+      "source": "Mn-carbamate-dashboard.json",
+      "field": "learning.bestCheckpoint.energyMAEeVPerAtom",
+      "value": 0.0007918614118791355
+    },
+    {
+      "id": "observation-104",
+      "source": "Mn-carbamate-dashboard.json",
+      "field": "learning.bestCheckpoint.meanForceRMSEeVPerAngstrom",
+      "value": 0.011898957092130784
     }
   ],
   "archive": {
@@ -677,5 +695,11 @@
     "force_before": 0.029721327362761493,
     "force_after": 0.017053309907654562
   },
-  "verification": "SHA256는 서버 원본 보고서 해시. 이 파일은 수치 발췌본이며 원본 보고서 전체가 아님. Gaussian 원본 출력 전체 재검증 전."
+  "verification": "SHA256는 서버 원본 보고서 해시. 이 파일은 수치 발췌본이며 원본 보고서 전체가 아님. Gaussian 원본 출력 전체 재검증 전.",
+  "workflowSnapshot": {
+    "collectedAt": "2026-12-02T10:36:21+09:00",
+    "source": "Mn-carbamate-dashboard.json",
+    "sha256": "9051db588f9db2c033c7d514b262c449303e132fdc91a083e6258e77efae5578",
+    "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539"
+  }
 }

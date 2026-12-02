@@ -1,0 +1,676 @@
+{
+  "schema": "mlip-biocc.workflow.v1",
+  "collectedAt": "2026-12-02T10:36:21+09:00",
+  "timezone": "Asia/Seoul",
+  "protocol": {
+    "functional": "UB3LYP",
+    "forceBasis": "def2SVP",
+    "bbBasis": "def2TZVPP",
+    "solvent": "CPCM(acetonitrile)",
+    "dispersion": "GD3BJ",
+    "charge": 1,
+    "multiplicity": 5
+  },
+  "learning": {
+    "replayTrain": 89,
+    "replayValidation": 30,
+    "checkpointValidationFrames": 8,
+    "liveFrames": 58,
+    "liveTrainingFrames": 58,
+    "liveValidationFrames": 0,
+    "workers": [
+      {
+        "member": 1,
+        "status": "continuous_training",
+        "updates": 83,
+        "assignedCores": 8,
+        "liveFrames": 56,
+        "updatedAt": "2026-12-02T01:35:43.139342+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      },
+      {
+        "member": 2,
+        "status": "continuous_training",
+        "updates": 83,
+        "assignedCores": 8,
+        "liveFrames": 56,
+        "updatedAt": "2026-12-02T01:35:32.358584+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      },
+      {
+        "member": 3,
+        "status": "continuous_training",
+        "updates": 88,
+        "assignedCores": 8,
+        "liveFrames": 56,
+        "updatedAt": "2026-12-02T01:35:43.779761+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      },
+      {
+        "member": 4,
+        "status": "continuous_training",
+        "updates": 87,
+        "assignedCores": 8,
+        "liveFrames": 55,
+        "updatedAt": "2026-12-02T01:35:07.611047+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      },
+      {
+        "member": 5,
+        "status": "continuous_training",
+        "updates": 86,
+        "assignedCores": 8,
+        "liveFrames": 55,
+        "updatedAt": "2026-12-02T01:35:25.751544+00:00",
+        "energyMAEmeVPerAtom": 2.020870339812902,
+        "meanForceRMSEeVPerAngstrom": 0.016114915719108235,
+        "validationFrames": 8
+      },
+      {
+        "member": 6,
+        "status": "continuous_training",
+        "updates": 92,
+        "assignedCores": 8,
+        "liveFrames": 55,
+        "updatedAt": "2026-12-02T01:35:09.811406+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      },
+      {
+        "member": 7,
+        "status": "continuous_training",
+        "updates": 9,
+        "assignedCores": 8,
+        "liveFrames": 56,
+        "updatedAt": "2026-12-02T01:35:47.113263+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      },
+      {
+        "member": 8,
+        "status": "continuous_training",
+        "updates": 8,
+        "assignedCores": 8,
+        "liveFrames": 56,
+        "updatedAt": "2026-12-02T01:35:47.919348+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      },
+      {
+        "member": 9,
+        "status": "continuous_training",
+        "updates": 8,
+        "assignedCores": 8,
+        "liveFrames": 54,
+        "updatedAt": "2026-12-02T01:34:38.582911+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      },
+      {
+        "member": 10,
+        "status": "continuous_training",
+        "updates": 5,
+        "assignedCores": 8,
+        "liveFrames": 52,
+        "updatedAt": "2026-12-02T01:33:30.013473+00:00",
+        "energyMAEmeVPerAtom": 2.144683139170774,
+        "meanForceRMSEeVPerAngstrom": 0.011961334664706603,
+        "validationFrames": 8
+      },
+      {
+        "member": 11,
+        "status": "continuous_training",
+        "updates": 6,
+        "assignedCores": 8,
+        "liveFrames": 56,
+        "updatedAt": "2026-12-02T01:35:30.311885+00:00",
+        "energyMAEmeVPerAtom": 0.7918614118791355,
+        "meanForceRMSEeVPerAngstrom": 0.011898957092130784,
+        "validationFrames": 8
+      },
+      {
+        "member": 12,
+        "status": "continuous_training",
+        "updates": 7,
+        "assignedCores": 8,
+        "liveFrames": 55,
+        "updatedAt": "2026-12-02T01:35:06.381974+00:00",
+        "energyMAEmeVPerAtom": null,
+        "meanForceRMSEeVPerAngstrom": null,
+        "validationFrames": null
+      }
+    ],
+    "bestCheckpoint": {
+      "member": 11,
+      "updates": 2,
+      "frames": 8,
+      "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+      "energyMAEeVPerAtom": 0.0007918614118791355,
+      "meanForceRMSEeVPerAngstrom": 0.011898957092130784,
+      "selectionScore": 0.13868092664856746,
+      "checkpoint": "Mn-carbamate-scan-member11-best.pt"
+    },
+    "allSavedCheckpoints": [
+      {
+        "member": 1,
+        "updates": 64,
+        "frames": 8,
+        "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+        "energyMAEeVPerAtom": 0.003269663122098249,
+        "meanForceRMSEeVPerAngstrom": 0.01610138857168686,
+        "selectionScore": 0.4074732550682592,
+        "checkpoint": "Mn-carbamate-scan-best.pt"
+      },
+      {
+        "member": 2,
+        "updates": 75,
+        "frames": 8,
+        "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+        "energyMAEeVPerAtom": 0.0031678129623471368,
+        "meanForceRMSEeVPerAngstrom": 0.015640725101193832,
+        "selectionScore": 0.39498492174068284,
+        "checkpoint": "Mn-carbamate-scan-member2-best.pt"
+      },
+      {
+        "member": 3,
+        "updates": 56,
+        "frames": 8,
+        "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+        "energyMAEeVPerAtom": 0.002970435547122269,
+        "meanForceRMSEeVPerAngstrom": 0.013422198139392815,
+        "selectionScore": 0.36415454540919096,
+        "checkpoint": "Mn-carbamate-scan-member3-best.pt"
+      },
+      {
+        "member": 4,
+        "updates": 64,
+        "frames": 8,
+        "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+        "energyMAEeVPerAtom": 0.002255489390894589,
+        "meanForceRMSEeVPerAngstrom": 0.014040215749469696,
+        "selectionScore": 0.2957500178368074,
+        "checkpoint": "Mn-carbamate-scan-member4-best.pt"
+      },
+      {
+        "member": 5,
+        "updates": 80,
+        "frames": 8,
+        "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+        "energyMAEeVPerAtom": 0.001934105286930209,
+        "meanForceRMSEeVPerAngstrom": 0.01589505994075815,
+        "selectionScore": 0.27288582839681164,
+        "checkpoint": "Mn-carbamate-scan-member5-best.pt"
+      },
+      {
+        "member": 6,
+        "updates": 80,
+        "frames": 8,
+        "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+        "energyMAEeVPerAtom": 0.0024473799772672914,
+        "meanForceRMSEeVPerAngstrom": 0.015541013510116827,
+        "selectionScore": 0.32244306527731326,
+        "checkpoint": "Mn-carbamate-scan-member6-best.pt"
+      },
+      {
+        "member": 10,
+        "updates": 5,
+        "frames": 8,
+        "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+        "energyMAEeVPerAtom": 0.002144683139170774,
+        "meanForceRMSEeVPerAngstrom": 0.011961334664706603,
+        "selectionScore": 0.27427498724061045,
+        "checkpoint": "Mn-carbamate-scan-member10-best.pt"
+      },
+      {
+        "member": 11,
+        "updates": 2,
+        "frames": 8,
+        "cohortSHA256": "cf623c52a13e1568955b4e991980fccf2e0fe205690dcbfb04d5b5790102b539",
+        "energyMAEeVPerAtom": 0.0007918614118791355,
+        "meanForceRMSEeVPerAngstrom": 0.011898957092130784,
+        "selectionScore": 0.13868092664856746,
+        "checkpoint": "Mn-carbamate-scan-member11-best.pt"
+      }
+    ]
+  },
+  "resources": {
+    "assignedCores": 96,
+    "workerCount": 12,
+    "threadsPerWorker": 8,
+    "actualCores": 70.26873400136257,
+    "sampleSeconds": 10.000180165283382,
+    "measuredAt": "2026-12-02T10:36:21+09:00",
+    "requestedMinimumCores": 64
+  },
+  "workflows": [
+    {
+      "label": "Me-NPhC",
+      "node": 51,
+      "frames": 16,
+      "stages": [
+        {
+          "stage": "scan",
+          "name": "Scan",
+          "status": "running",
+          "forceFrames": 15
+        },
+        {
+          "stage": "approx_freq",
+          "name": "초기 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_opt",
+          "name": "TS opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_freq",
+          "name": "TS freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_spe",
+          "name": "TS BB",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "irc_fwd",
+          "name": "IRC 정방향",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "irc_rev",
+          "name": "IRC 역방향",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_opt",
+          "name": "정방향 opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_opt",
+          "name": "역방향 opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_freq",
+          "name": "정방향 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_freq",
+          "name": "역방향 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_spe",
+          "name": "정방향 BB",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_spe",
+          "name": "역방향 BB",
+          "status": "pending",
+          "forceFrames": 0
+        }
+      ]
+    },
+    {
+      "label": "Et-NPhC",
+      "node": 50,
+      "frames": 14,
+      "stages": [
+        {
+          "stage": "scan",
+          "name": "Scan",
+          "status": "running",
+          "forceFrames": 14
+        },
+        {
+          "stage": "approx_freq",
+          "name": "초기 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_opt",
+          "name": "TS opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_freq",
+          "name": "TS freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_spe",
+          "name": "TS BB",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "irc_fwd",
+          "name": "IRC 정방향",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "irc_rev",
+          "name": "IRC 역방향",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_opt",
+          "name": "정방향 opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_opt",
+          "name": "역방향 opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_freq",
+          "name": "정방향 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_freq",
+          "name": "역방향 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_spe",
+          "name": "정방향 BB",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_spe",
+          "name": "역방향 BB",
+          "status": "pending",
+          "forceFrames": 0
+        }
+      ]
+    },
+    {
+      "label": "Bn-NPhC",
+      "node": 49,
+      "frames": 12,
+      "stages": [
+        {
+          "stage": "scan",
+          "name": "Scan",
+          "status": "running",
+          "forceFrames": 12
+        },
+        {
+          "stage": "approx_freq",
+          "name": "초기 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_opt",
+          "name": "TS opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_freq",
+          "name": "TS freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_spe",
+          "name": "TS BB",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "irc_fwd",
+          "name": "IRC 정방향",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "irc_rev",
+          "name": "IRC 역방향",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_opt",
+          "name": "정방향 opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_opt",
+          "name": "역방향 opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_freq",
+          "name": "정방향 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_freq",
+          "name": "역방향 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_spe",
+          "name": "정방향 BB",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_spe",
+          "name": "역방향 BB",
+          "status": "pending",
+          "forceFrames": 0
+        }
+      ]
+    },
+    {
+      "label": "Ph-NMeC",
+      "node": 34,
+      "frames": 16,
+      "stages": [
+        {
+          "stage": "scan",
+          "name": "Scan",
+          "status": "running",
+          "forceFrames": 16
+        },
+        {
+          "stage": "approx_freq",
+          "name": "초기 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_opt",
+          "name": "TS opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_freq",
+          "name": "TS freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "ts_spe",
+          "name": "TS BB",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "irc_fwd",
+          "name": "IRC 정방향",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "irc_rev",
+          "name": "IRC 역방향",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_opt",
+          "name": "정방향 opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_opt",
+          "name": "역방향 opt",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_freq",
+          "name": "정방향 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_freq",
+          "name": "역방향 freq",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "fwd_spe",
+          "name": "정방향 BB",
+          "status": "pending",
+          "forceFrames": 0
+        },
+        {
+          "stage": "rev_spe",
+          "name": "역방향 BB",
+          "status": "pending",
+          "forceFrames": 0
+        }
+      ]
+    }
+  ],
+  "stageTotals": {
+    "total": 52,
+    "running": 4,
+    "completed": 0,
+    "failed": 0,
+    "pending": 48
+  },
+  "provenance": {
+    "workflow": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-workflow.json",
+      "sha256": "7e34c38f25448845e2997a047a64fdbe9eafa4c332ad20109ca98e665464773b"
+    },
+    "committee": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-committee.json",
+      "sha256": "aef1d21035bca2548f55f4069a0f5655d6e22d7db78ef829627aaa6acd948330"
+    },
+    "member1": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-learning.json",
+      "sha256": "c9f15988eb9cafd5a7acb5a6a1e11f6166e84d9037c9645dabf77b8feb6cd5fa"
+    },
+    "member2": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member2-status.json",
+      "sha256": "45125a6ec922f33fb9bb6714dabfd1d79bb1966ce0bf4649e0f15c93f2007815"
+    },
+    "member3": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member3-status.json",
+      "sha256": "f630679f780f01987a22311b5f0f5d5f6934cb200474229ad91c9c782dbf847c"
+    },
+    "member4": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member4-status.json",
+      "sha256": "51c7b776feac147e783ceb9137f5b7860294a1762ce02dfba5df2db8d7d01114"
+    },
+    "member5": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member5-status.json",
+      "sha256": "9a2b33949aaea00239d7a850955f147a50b3f298883a4f095cd3d196721fd261"
+    },
+    "member6": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member6-status.json",
+      "sha256": "edaeb0de8eaf7f2cbbb4f1d55ab4a88ba1abfab62684d6ed6e462bd56c37783c"
+    },
+    "member7": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member7-status.json",
+      "sha256": "d9bf990b148c9bfb6f3866b44e601ad954df30d8cb8f5be0877e8a4f127227bc"
+    },
+    "member8": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member8-status.json",
+      "sha256": "d564c10d15da1a9fc704ffb41c567776a3c849d3fed1c339895cd2d71897a3f5"
+    },
+    "member9": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member9-status.json",
+      "sha256": "13c8e404e058bb1fc3dfdad80b7cd16d39b5b38e730801fc4ff9cb44fa9cb426"
+    },
+    "member10": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member10-status.json",
+      "sha256": "840c9ce9eddc5d0bcd1776176d354fdfd81824fdec838c3733b0104f9b8e23db"
+    },
+    "member11": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member11-status.json",
+      "sha256": "3b384acd60715dc2757920353e50adb7bfb0fe2b8c234a25ea76ba6c59b38ba2"
+    },
+    "member12": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-scan-member12-status.json",
+      "sha256": "26e9595158850019ee61f4286d3222454882892033b8468395ec1c10ee2aaf86"
+    }
+  },
+  "usage": {
+    "newFrames": "Matched Gaussian energy-force-geometry; new frames take priority with replay.",
+    "holdout": "Reverse IRC and reverse endpoint frames are held out.",
+    "bb": "def2TZVPP energies are stored separately from the SVP force model.",
+    "intervention": "Initial structure, Hessian, TS candidate and failure-diagnosis proposals for subsequent workflows.",
+    "currentWorkflowChanges": false
+  },
+  "publication": {
+    "mode": "published_snapshot",
+    "serverPollingSeconds": 15,
+    "websiteDirectServerPolling": false
+  }
+}

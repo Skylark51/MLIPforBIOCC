@@ -45,10 +45,10 @@
       "id": "mn",
       "name": "Mn–peroxo · Carbamate",
       "start": "2026-12-01",
-      "status": "국소 검증 완료",
+      "status": "4개 workflow 학습 중",
       "question": "C–N 절단과 C–O 경쟁 경로 탐색",
-      "next": "TS 후보 및 허수 진동수 1개와 목표 진동 방향 검증",
-      "summary": "학습 89 / 검증 30 · TS 후보 0개"
+      "next": "후속 경로 검증과 초기 구조, Hessian, TS 후보 개선",
+      "summary": "새 프레임 58개 / 모델 12개 / 52단계 추적"
     },
     {
       "id": "archive",
@@ -108,6 +108,12 @@
       "sha256": "98246281a5f985eb5a1e47b52b09de2c91c4c9fce3a23c7f46bbf0e88a1c11f7",
       "kind": "saved_report",
       "verification": "독립 reader 추출 일치; 독립 예측 검증 없음"
+    },
+    "Mn-carbamate-dashboard.json": {
+      "path": "/home/skylark/YoungCC/Mn-carbamate-dashboard.json",
+      "sha256": "9051db588f9db2c033c7d514b262c449303e132fdc91a083e6258e77efae5578",
+      "kind": "workflow_snapshot",
+      "verification": "서버 상태와 저장 모델의 고정 8구조 평가 추출; 기존 119프레임은 archive 원본 해시 재대조"
     }
   },
   "observations": [
@@ -1686,6 +1692,38 @@
       "source": "opt-corpus/completion.json",
       "field": "force_after",
       "note": "25 committee, 75 models; 날짜 미확인, training-only"
+    },
+    {
+      "id": "observation-103",
+      "track": "mn",
+      "date": "2026-12-02",
+      "series": "mn-workflow-validation-8",
+      "stage": "모델 11 저장 평가 / 업데이트 2",
+      "metric": "에너지 MAE",
+      "value": 0.0007918614118791355,
+      "unit": "eV/atom",
+      "split": "validation",
+      "frames": 8,
+      "source": "Mn-carbamate-dashboard.json",
+      "field": "learning.bestCheckpoint.energyMAEeVPerAtom",
+      "worker": 11,
+      "note": "고정 8구조의 저장 checkpoint 선택 평가. 기존 30프레임 계열과 분리. 현재 scan의 독립 시험 결과 제외."
+    },
+    {
+      "id": "observation-104",
+      "track": "mn",
+      "date": "2026-12-02",
+      "series": "mn-workflow-validation-8",
+      "stage": "모델 11 저장 평가 / 업데이트 2",
+      "metric": "평균 구조별 힘 RMSE",
+      "value": 0.011898957092130784,
+      "unit": "eV/Å",
+      "split": "validation",
+      "frames": 8,
+      "source": "Mn-carbamate-dashboard.json",
+      "field": "learning.bestCheckpoint.meanForceRMSEeVPerAngstrom",
+      "worker": 11,
+      "note": "고정 8구조의 저장 checkpoint 선택 평가. 기존 30프레임 계열과 분리. 현재 scan의 독립 시험 결과 제외."
     }
   ]
 }

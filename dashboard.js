@@ -8,9 +8,9 @@ const dayText=(date,start)=>date?date+" / Day "+day(date,start):"날짜 미확�
 const selectedTrack=()=>data.tracks.find(t=>t.id===$("track").value);
 function options(id,values,preferred){const old=preferred??$(id).value;$(id).innerHTML=values.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join("");if(values.some(v=>v[0]===old))$(id).value=old;}
 function filtered(){return data.observations.filter(r=>r.track===$("track").value&&r.series===$("series").value&&r.metric===$("metric").value&&(!r.date||r.date<=$("date").value));}
-function delta(r,first){if(first && r.id===first.id)return "첫 기준";if(r.value===null||!first||!first.value||r.unit==="%"||r.metric==="TS 후보")return "—";return ((first.value-r.value)/Math.abs(first.value)*100).toFixed(1)+(r.metric==="전체 소요시간"?"% 시간 감소":"% 오차 감소");}
-function seriesLabel(s){const names={"validation-original":"초기 검증 · 63프레임","test-original":"독립 시험 · 32프레임","test-bde":"독립 시험 BDE · 2반응","validation-al-4":"AL 검증 · 4프레임","bde-al-4":"AL BDE · 4반응","validation-refine-16":"정밀 검증 · 16프레임","bde-refine-8":"정밀 BDE · 8반응","mn-local-validation":"Mn 국소 검증 · 30프레임","mn-ts":"Mn 전이상태 후보","archive-fit":"기존 자료 fitting · 학습 분할"};return names[s]??s.replace("co-worker-","Co 작업자 ").replace("opt-speed-","최적화 시간 단축 · ").replace("opt-","최적화 비교 · ").replace("scf-","SCF 사례 ");}
-function resetSeries(){const rs=data.observations.filter(r=>r.track===$("track").value);options("series",[...new Set(rs.map(r=>r.series))].map(s=>[s,seriesLabel(s)]),$("track").value==="bde"?"bde-refine-8":null);resetMetric();}
+function delta(r,first){if(first && r.id===first.id)return "첫 기준";if(r.value===null||!first||!first.value||r.unit==="%"||r.metric==="TS 후보"||r.compareImprovement===false)return "—";return ((first.value-r.value)/Math.abs(first.value)*100).toFixed(1)+(r.metric==="전체 소요시간"?"% 시간 감소":"% 오차 감소");}
+function seriesLabel(s){const names={"validation-original":"초기 검증 · 63프레임","test-original":"독립 시험 · 32프레임","test-bde":"독립 시험 BDE · 2반응","validation-al-4":"AL 검증 · 4프레임","bde-al-4":"AL BDE · 4반응","validation-refine-16":"정밀 검증 · 16프레임","bde-refine-8":"정밀 BDE · 8반응","mn-workflow-validation-8":"Mn workflow 고정 검증 · 8구조","mn-local-validation":"Mn 국소 검증 · 30프레임","mn-ts":"Mn 전이상태 후보","archive-fit":"기존 자료 fitting · 학습 분할"};return names[s]??s.replace("co-worker-","Co 작업자 ").replace("opt-speed-","최적화 시간 단축 · ").replace("opt-","최적화 비교 · ").replace("scf-","SCF 사례 ");}
+function resetSeries(){const rs=data.observations.filter(r=>r.track===$("track").value);options("series",[...new Set(rs.map(r=>r.series))].map(s=>[s,seriesLabel(s)]),$("track").value==="bde"?"bde-refine-8":$("track").value==="mn"?"mn-workflow-validation-8":null);resetMetric();}
 function resetMetric(){const rs=data.observations.filter(r=>r.track===$("track").value&&r.series===$("series").value);options("metric",[...new Set(rs.map(r=>r.metric))].map(s=>[s,s]));render();}
 function render(){
  const t=selectedTrack(),date=$("date").value,rs=filtered(),first=rs[0];
@@ -39,7 +39,25 @@ function draw(rs){
 }
 function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function csv(rs){const keys=["id","track","date","series","stage","metric","value","unit","split","frames","modelEpoch","species","accuracyPass","source","field","note"];return "\ufeff"+[keys,...rs.map(r=>keys.map(k=>r[k]??""))].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");}
-async function init(){try{const response=await fetch("records.json");if(!response.ok)throw Error("records.json HTTP "+response.status);data=await response.json();
+const runtimeStatus={pending:"대기",running:"진행",completed:"완료",failed:"실패",continuous_training:"학습 중",loading_model:"모델 로딩",stopped:"중지"};
+function renderWorkflow(w){
+ const n=v=>v==null?"평가 대기":fmt(v);
+ $("workflowTime").textContent="수집 "+new Date(w.collectedAt).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",hour12:false})+" KST · 배포된 스냅샷";
+ const r=w.resources,t=w.stageTotals,l=w.learning,b=l.bestCheckpoint;
+ $("workflowStats").innerHTML=[["새 Gaussian 프레임",l.liveFrames+"개"],["단계 추적",t.completed+" 완료 / "+t.total+" 전체"],["병렬 학습",r.workerCount+"개 모델 × "+r.threadsPerWorker+"코어"],["실측 CPU",r.actualCores.toFixed(1)+"코어"]].map(([label,value])=>'<article class="runtime-stat"><h3>'+esc(label)+'</h3><p>'+esc(value)+'</p></article>').join("");
+ $("workflowLearning").textContent="기존 학습 "+l.replayTrain+" / 검증 "+l.replayValidation+"프레임. 현재 "+t.running+"단계 진행, "+t.failed+"단계 실패. CPU는 "+r.sampleSeconds.toFixed(1)+"초 평균 실측이며 배정 "+r.assignedCores+"코어, 요청 기준 "+r.requestedMinimumCores+"코어예요.";
+ $("workflowRows").innerHTML=w.workflows.map(x=>'<tr><td>'+esc(x.label)+'</td><td>lion'+x.node+'</td><td>'+esc(x.stages.filter(s=>s.status==="running"||s.status==="failed").map(s=>s.name+" "+(runtimeStatus[s.status]??s.status)).join(", ")||"진행 단계 없음")+'</td><td>'+x.frames+'</td><td>'+x.stages.filter(s=>s.status==="completed").length+' / '+x.stages.length+'</td><td><details><summary>단계 보기</summary><ol class="stage-list">'+x.stages.map(s=>'<li>'+esc(s.name)+' <span class="stage-'+esc(s.status)+'">'+esc(runtimeStatus[s.status]??s.status)+'</span></li>').join("")+'</ol></details></td></tr>').join("");
+ $("workflowValidation").textContent="저장된 모델 중 고정 8구조의 선택 점수가 가장 작은 모델 "+b.member+" (업데이트 "+b.updates+"): 에너지 MAE "+(b.energyMAEeVPerAtom*1000).toFixed(3)+" meV/atom, 구조별 힘 RMSE의 평균 "+b.meanForceRMSEeVPerAngstrom.toFixed(5)+" eV/Å. 기존 30프레임 검증과 별도 계열이며 현재 scan의 독립 시험 결과는 포함하지 않아요.";
+ $("learnerRows").innerHTML=l.workers.map(x=>'<tr><td>'+x.member+'</td><td>'+esc(runtimeStatus[x.status]??x.status)+'</td><td>'+x.updates+'</td><td>'+x.assignedCores+'</td><td>'+n(x.energyMAEmeVPerAtom)+(x.energyMAEmeVPerAtom==null?"":" meV/atom")+'</td><td>'+n(x.meanForceRMSEeVPerAngstrom)+(x.meanForceRMSEeVPerAngstrom==null?"":" eV/Å")+'</td></tr>').join("");
+}
+async function refreshWorkflow(){
+ const button=$("refreshWorkflow");button.disabled=true;
+ try{const response=await fetch("workflow.json",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);renderWorkflow(await response.json());}
+ catch(error){$("workflowTime").textContent="학습 현황 로딩 오류: "+error.message;}
+ finally{button.disabled=false;}
+}
+
+async function init(){$("refreshWorkflow").onclick=refreshWorkflow;refreshWorkflow();try{const response=await fetch("records.json",{cache:"no-store"});if(!response.ok)throw Error("records.json HTTP "+response.status);data=await response.json();
  $("snapshot").textContent="자료 기준 "+data.asOf+" · Asia/Seoul · 첫 날짜 "+data.firstRecordedDay+" · 날짜 미확인 archive 별도";
  options("track",data.tracks.map(t=>[t.id,t.name]),"bde");
  const dates=[];for(let d=Date.parse(data.firstRecordedDay);d<=Date.parse(data.asOf);d+=86400000){const s=new Date(d).toISOString().slice(0,10);dates.push([s,s+" / Day "+day(s,data.firstRecordedDay)]);}options("date",dates,data.asOf);
