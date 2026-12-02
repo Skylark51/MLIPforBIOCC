@@ -22,20 +22,24 @@ function render(){
  const groups=[...new Set(daily.map(r=>r.stage))];
  $("daily").innerHTML=groups.length?groups.map(s=>{const rr=daily.filter(r=>r.stage===s);return '<article class="daily-item"><h3>'+esc(s)+'</h3><p>'+rr.map(r=>esc(r.metric)+': '+fmt(r.value)+' '+esc(r.unit)+' ('+esc(r.split)+')').join(' / ')+'</p></article>';}).join(""):'<p class="meta">이 날짜에 저장된 새 평가 기록이 없어요.</p>';
  $("cards").innerHTML=data.tracks.map(t=>{const observations=data.observations.filter(r=>r.track===t.id&&(!r.date||r.date<=date));return '<article class="card"><h3>'+esc(t.name)+'</h3><p class="status">'+esc(date===data.asOf?t.status:"해당일까지 "+observations.length+"개 관측값")+'</p><p>'+esc(t.question)+'</p><p class="meta">'+esc(date===data.asOf?t.summary:"선택한 날짜의 기록을 상세 화면에서 확인해요.")+'</p><p class="next">다음 확인: '+esc(t.next)+'</p><button type="button" data-track="'+esc(t.id)+'">기록 보기</button></article>';}).join("");
- $("cards").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("track").value=b.dataset.track;resetSeries();$("history").scrollIntoView({behavior:"smooth"});});
+ $("cards").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("track").value=b.dataset.track;resetSeries();showPage("history");});
 }
 function draw(rs){
- $("chartTitle").textContent=$("metric").value+" · "+seriesLabel($("series").value);
+ const metric=$("metric").value;
+ $("chartTitle").textContent=metric+" · "+seriesLabel($("series").value);
  $("svgDownload").disabled=!rs.length;
- $("chartDescription").textContent=rs.length?rs.length+"개 관측값 · "+rs[0].unit+" · 각 점은 저장된 평가예요. 연결선은 관측 순서를 나타내요.":"자료가 추가되면 그래프가 표시돼요.";
+ $("chartDescription").textContent=rs.length?rs.length+"개 관측값 · "+rs[0].unit+" · 같은 평가 계열의 실제 기록":"자료가 추가되면 그래프가 표시돼요.";
  if(!rs.length){$("chart").innerHTML='<p class="empty">선택한 날짜까지 관측값이 없어요.</p>';return;}
- const W=1000,H=330,L=95,R=35,T=30,B=92,values=rs.map(r=>r.value),lo=Math.min(0,...values),hi=Math.max(...values,0)+Math.max(...values.map(Math.abs),1e-8)*.15;
+ const W=1000,H=390,L=95,R=80,T=80,B=85,values=rs.map(r=>r.value),lo=Math.min(0,...values),hi=Math.max(...values,0)+Math.max(...values.map(Math.abs),1e-8)*.25;
  const X=i=>L+(rs.length===1?(W-L-R)/2:i*(W-L-R)/(rs.length-1)),Y=v=>T+(hi-v)*(H-T-B)/(hi-lo||1);
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc($("chartTitle").textContent)+'"><rect width="100%" height="100%" fill="white"/>';
- for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4,y=Y(v);svg+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#dce2e8"/><text x="'+(L-12)+'" y="'+(y+5)+'" text-anchor="end" font-size="14" fill="#526174">'+esc(fmt(v))+'</text>';}
- svg+='<polyline points="'+rs.map((r,i)=>X(i)+','+Y(r.value)).join(' ')+'" fill="none" stroke="#245b78" stroke-width="2"/>';
- rs.forEach((r,i)=>{const x=X(i),y=Y(r.value);svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(r.accuracyPass===false?'#a94c36':'#245b78')+'"><title>'+esc(r.stage+': '+r.value+' '+r.unit)+'</title></circle><text x="'+x+'" y="'+(H-56)+'" text-anchor="middle" font-size="14" fill="#1d2939">'+esc(r.date??"날짜 미확인")+'</text><text x="'+x+'" y="'+(H-31)+'" text-anchor="middle" font-size="13" fill="#526174">'+esc(r.stage.length>25?r.stage.slice(0,22)+"…":r.stage)+'</text>';});
- svg+='<text x="'+L+'" y="19" font-size="14" fill="#526174">'+esc(rs[0].unit)+'</text></svg>';$("chart").innerHTML=svg;
+ const first=rs[0],last=rs[rs.length-1],comparable=rs.length>1&&first.value!==0&&first.unit!=="%"&&first.metric!=="TS 후보"&&first.compareImprovement!==false&&last.compareImprovement!==false&&(/MAE|RMSE|오차|소요시간/.test(metric));
+ let caption=rs.length===1?"첫 평가":comparable?((first.value-last.value)/Math.abs(first.value)*100>=0?"오차 감소 ":"오차 증가 ")+Math.abs((first.value-last.value)/Math.abs(first.value)*100).toFixed(1)+"%":"관측값 "+rs.length+"개";
+ if(metric==="전체 소요시간"&&comparable)caption=caption.replace("오차","시간");
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc($("chartTitle").textContent+" "+caption)+'"><rect width="100%" height="100%" fill="white"/><text x="'+L+'" y="40" font-size="27" font-weight="700" fill="#4c1d95">'+esc(caption)+'</text>';
+ for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4,y=Y(v);svg+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#dedbe2"/><text x="'+(L-12)+'" y="'+(y+5)+'" text-anchor="end" font-size="16" fill="#45404b">'+esc(fmt(v))+'</text>';}
+ if(rs.length>1)svg+='<polyline points="'+rs.map((r,i)=>X(i)+','+Y(r.value)).join(' ')+'" fill="none" stroke="#5b21b6" stroke-width="4"/>';
+ rs.forEach((r,i)=>{const x=X(i),y=Y(r.value);svg+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(r.accuracyPass===false?'#ad2727':'#5b21b6')+'"><title>'+esc(r.stage+': '+r.value+' '+r.unit)+'</title></circle><text x="'+x+'" y="'+(y-15)+'" text-anchor="middle" font-size="19" font-weight="700" fill="#211b27">'+esc(fmt(r.value))+'</text><text x="'+x+'" y="'+(H-53)+'" text-anchor="middle" font-size="15" fill="#29242e">'+esc(r.date??"날짜 미확인")+'</text><text x="'+x+'" y="'+(H-27)+'" text-anchor="middle" font-size="14" fill="#504a55">'+esc(r.stage.length>24?r.stage.slice(0,21)+"…":r.stage)+'</text>';});
+ svg+='<text x="'+(W-R)+'" y="40" text-anchor="end" font-size="17" fill="#29242e">'+esc(rs[0].unit)+'</text></svg>';$("chart").innerHTML=svg;
 }
 function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function csv(rs){const keys=["id","track","date","series","stage","metric","value","unit","split","frames","modelEpoch","species","accuracyPass","source","field","note"];return "\ufeff"+[keys,...rs.map(r=>keys.map(k=>r[k]??""))].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");}
@@ -73,7 +77,17 @@ async function refreshWorkflow(){
  finally{button.disabled=false;}
 }
 
-async function init(){$("refreshWorkflow").onclick=refreshWorkflow;refreshWorkflow();try{const response=await fetch("records.json",{cache:"no-store"});if(!response.ok)throw Error("records.json HTTP "+response.status);data=await response.json();
+function showPage(id,update=true){
+ const valid=["overview","workflow","history","paper"];if(!valid.includes(id))id="overview";
+ document.querySelectorAll("[data-panel]").forEach(p=>p.hidden=p.dataset.panel!==id);
+ document.querySelectorAll("[data-page]").forEach(a=>{if(a.dataset.page===id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ if(update)history.replaceState(null,"","#"+id);
+ window.scrollTo(0,0);
+}
+document.addEventListener("click",event=>{const a=event.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);if(["overview","workflow","history","paper"].includes(id)){event.preventDefault();showPage(id);}});
+window.addEventListener("hashchange",()=>showPage(location.hash.slice(1),false));
+
+async function init(){showPage(location.hash.slice(1),false);$("refreshWorkflow").onclick=refreshWorkflow;refreshWorkflow();try{const response=await fetch("records.json",{cache:"no-store"});if(!response.ok)throw Error("records.json HTTP "+response.status);data=await response.json();
  $("snapshot").textContent="자료 기준 "+data.asOf+" · Asia/Seoul · 첫 날짜 "+data.firstRecordedDay+" · 날짜 미확인 archive 별도";
  options("track",data.tracks.map(t=>[t.id,t.name]),"bde");
  const dates=[];for(let d=Date.parse(data.firstRecordedDay);d<=Date.parse(data.asOf);d+=86400000){const s=new Date(d).toISOString().slice(0,10);dates.push([s,s+" / Day "+day(s,data.firstRecordedDay)]);}options("date",dates,data.asOf);
