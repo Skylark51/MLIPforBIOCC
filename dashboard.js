@@ -39,6 +39,22 @@ function draw(rs){
 }
 function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function csv(rs){const keys=["id","track","date","series","stage","metric","value","unit","split","frames","modelEpoch","species","accuracyPass","source","field","note"];return "\ufeff"+[keys,...rs.map(r=>keys.map(k=>r[k]??""))].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");}
+function renderFocus(w){
+ const r=data.observations.filter(x=>x.series==="bde-refine-8"&&x.metric==="BDE MAE"&&x.split==="validation");
+ const first=r.find(x=>x.field==="baseline_bde.mae_kcal_mol"),last=r.find(x=>x.field==="chosen_bde.mae_kcal_mol");
+ $("focusTime").textContent="수집 "+new Date(w.collectedAt).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",hour12:false})+" KST · 배포된 기록";
+ const active=w.learning.workers.filter(x=>x.status==="continuous_training").length;
+ $("focusStats").innerHTML=[["새 Gaussian 구조",w.learning.liveFrames+"개","카바메이트 4종"],["학습 중인 모델",active+"개","총 "+w.learning.workers.length+"개 모델"],["진행 중인 workflow",w.workflows.filter(x=>x.stages.some(s=>s.status==="running")).length+"개","계산별 상태는 아래에 표시"]].map(([a,b,c])=>'<article class="focus-stat"><h3>'+esc(a)+'</h3><strong>'+esc(b)+'</strong><p>'+esc(c)+'</p></article>').join("");
+ if(first&&last){
+  const pct=(100*(first.value-last.value)/first.value).toFixed(1), max=Math.max(first.value,last.value);
+  $("focusBde").innerHTML='<div class="bde-head"><div><span>초기 평가</span><strong>'+first.value.toFixed(3)+'</strong><small>kcal/mol</small></div><div><span>선택 모델 · epoch 208</span><strong>'+last.value.toFixed(3)+'</strong><small>kcal/mol</small></div></div><p class="big-change">오차 '+pct+'% 감소</p><div class="compare-row"><span>초기</span><div class="bar-track"><div class="bar-old" style="width:'+(100*first.value/max)+'%"></div></div><b>'+first.value.toFixed(3)+'</b></div><div class="compare-row"><span>선택</span><div class="bar-track"><div class="bar-new" style="width:'+(100*last.value/max)+'%"></div></div><b>'+last.value.toFixed(3)+'</b></div><p class="meta">전자 결합 해리 에너지 오차 · '+first.frames+'개 반응의 동일 검증 자료</p>';
+ }
+ const max=Math.max(1,...w.workflows.map(x=>x.frames));
+ $("focusFrames").innerHTML=w.workflows.map(x=>'<div class="frame-row"><span>'+esc(x.label)+'</span><div class="bar-track"><div class="bar-new" style="width:'+(100*x.frames/max)+'%"></div></div><b>'+x.frames+'개</b></div>').join("");
+ const oldE=data.observations.find(x=>x.id==="observation-68"),oldF=data.observations.find(x=>x.id==="observation-69"),best=w.learning.bestCheckpoint;
+ $("focusMn").innerHTML='<div><h3>기존 모델 · 검증 30구조</h3><p>에너지 MAE <strong>'+esc(fmt(oldE.value))+' eV/atom</strong></p><p>힘 RMSE <strong>'+esc(fmt(oldF.value))+' eV/Å</strong></p><p class="meta">기존 경로 내 보간 검증</p></div><div><h3>현재 선택 평가 · 고정 8구조</h3><p>에너지 MAE <strong>'+(best.energyMAEeVPerAtom*1000).toFixed(3)+' meV/atom</strong></p><p>평균 구조별 힘 RMSE <strong>'+best.meanForceRMSEeVPerAngstrom.toFixed(4)+' eV/Å</strong></p><p class="meta">모델 '+best.member+' · 업데이트 '+best.updates+' · checkpoint 선택 평가</p></div>';
+}
+
 const runtimeStatus={pending:"대기",running:"진행",completed:"완료",failed:"실패",continuous_training:"학습 중",loading_model:"모델 로딩",stopped:"중지"};
 function renderWorkflow(w){
  const n=v=>v==null?"평가 대기":fmt(v);
@@ -52,7 +68,7 @@ function renderWorkflow(w){
 }
 async function refreshWorkflow(){
  const button=$("refreshWorkflow");button.disabled=true;
- try{const response=await fetch("workflow.json",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);renderWorkflow(await response.json());}
+ try{const response=await fetch("workflow.json",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const w=await response.json();renderWorkflow(w);if(data)renderFocus(w);window.focusSnapshot=w;}
  catch(error){$("workflowTime").textContent="학습 현황 로딩 오류: "+error.message;}
  finally{button.disabled=false;}
 }
@@ -64,6 +80,6 @@ async function init(){$("refreshWorkflow").onclick=refreshWorkflow;refreshWorkfl
  $("track").onchange=resetSeries;$("date").onchange=render;$("series").onchange=resetMetric;$("metric").onchange=render;
  $("allCsv").onclick=()=>download("observations.csv",csv(data.observations),"text/csv;charset=utf-8");$("filteredCsv").onclick=()=>download("selected-observations.csv",csv(filtered()),"text/csv;charset=utf-8");
  $("svgDownload").onclick=()=>{const svg=$("chart").querySelector("svg");if(svg)download("learning-progress.svg",svg.outerHTML,"image/svg+xml");};$("print").onclick=()=>window.print();
- $("sources").innerHTML=Object.entries(data.sources).map(([n,s])=>'<div class="source"><h3>'+esc(n)+'</h3><code>'+esc(s.path)+'<br>SHA256 '+esc(s.sha256)+'</code><p>'+esc(s.verification)+'</p></div>').join("");resetSeries();
+ $("sources").innerHTML=Object.entries(data.sources).map(([n,s])=>'<div class="source"><h3>'+esc(n)+'</h3><code>'+esc(s.path)+'<br>SHA256 '+esc(s.sha256)+'</code><p>'+esc(s.verification)+'</p></div>').join("");resetSeries();if(window.focusSnapshot)renderFocus(window.focusSnapshot);
  }catch(error){$("error").hidden=false;$("error").textContent="자료 로딩 오류: "+error.message;}}
 init();
